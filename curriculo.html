@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="curriculo.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currículo - CSS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div style="display: flex; align-items: center;">
+            <span id="titulo">Currículo CSS - Isadora Cardoso</span>
+        </div>
+    </header>
+
+   <main>
+    <!-- LADO ESQUERDO: CURRÍCULO SOZINHO -->
+    <div id="unidade1">
+        <div id="titulinho">
+            <h1>CURRÍCULO</h1>
+        </div>
+
+        <!-- DIVISÓRIA DENTRO DO MAIN -->
+        <div class="divisoria-interna">
+            <img src="https://i.pinimg.com/originals/54/d0/16/54d016db5827e726f57280fef46c4928.gif" alt="Divisória decorativa">
+        </div>
+        
+        <div id="centro">
+            <div id="arquivo">
+                Motivada para continuar na área de tecnologia, busco oportunidades para aplicar meus conhecimentos em HTML e CSS, além de aprender novas habilidades. Sou dedicada, proativa e estou sempre disposta a enfrentar desafios. Acredito que minha paixão por tecnologia e minha vontade de aprender me tornam uma candidata valiosa para qualquer equipe. 
+                <br>
+                <br>Tenho experiência trabalhando em escritório, e atualmente estou estagiando como recepcionista no Posto de Saúde Estação.
+            </div>       
+        </div>    
+
+        <!-- DIVISÓRIA DENTRO DO MAIN -->
+        <div class="divisoria-interna">
+            <img src="https://i.pinimg.com/originals/88/b4/f3/88b4f35eaa72220b6d15b60d0554ff6b.gif" alt="Divisória decorativa">
+        </div>
+
+        <div id="centro">
+            <h2><u>FORMAÇÕES</u></h2>
+            <div id="arquivo">
+                <ion-icon name="caret-forward-outline"></ion-icon> Conhecimento avançado em Excel, Word, PowerPoint e Canva;
+                <br><ion-icon name="caret-forward-outline"></ion-icon> Conhecimento intermediário em Inglês;
+                <br><ion-icon name="caret-forward-outline"></ion-icon> Conhecimento básico em HTML, CSS e C;
+                <br><ion-icon name="caret-forward-outline"></ion-icon> Habilidades de comunicação, organização e trabalho em equipe;
+                <br><ion-icon name="caret-forward-outline"></ion-icon> Experiência em atendimento ao cliente, organização de documentos e suporte administrativo.   
+            </div>      
+        </div>
+    </div>
+
+    <!-- LADO DIREITO: DADOS PESSOAIS + PONG -->
+    <div id="lado-direito">
+        <!-- DADOS PESSOAIS -->
+        <div id="top10">
+            <div id="top10-header">
+                <h2>Dados Pessoais</h2>
+            </div>
+            <div id="top10-lista">
+                <div class="top-item">
+                    <span class="top-num"><ion-icon name="mail-sharp"></ion-icon></span>
+                    <span class="top-text">isammcardoso2905@gmail.com</span>
+                </div>
+                <div class="top-item">
+                    <span class="top-num"><ion-icon name="call-sharp"></ion-icon></span>
+                    <span class="top-text">51 99640-4801</span>
+                </div>
+                <div class="top-item">
+                    <span class="top-num"><ion-icon name="school-sharp"></ion-icon></span>
+                    <span class="top-text">Escola Técnica Estadual Portão</span>
+                </div>
+                <div class="top-item">
+                    <span class="top-num"><ion-icon name="desktop-sharp"></ion-icon></span>
+                    <span class="top-text">Cursando Informática, 3º Ano E.M.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- JOGO PONG -->
+        <div id="jogo-container">
+            <div id="pong-header">
+                <h2>PONG GAME</h2>
+                <div id="pong-score">
+                    <span>Player: <span id="playerScore">0</span></span>
+                    <span>IA: <span id="iaScore">0</span></span>
+                </div>
+            </div>
+            <canvas id="pongCanvas" width="600" height="400"></canvas>
+            <div id="pong-controles">
+                <p><ion-icon name="arrow-up-circle-sharp"></ion-icon> W / <ion-icon name="arrow-down-circle-sharp"></ion-icon> S para mover a raquete</p>
+                <button id="resetPong" class="pong-btn"><ion-icon name="refresh-circle-sharp"></ion-icon> Reiniciar</button>
+            </div>
+        </div>
+        <div class="divisoria-interna">
+            <img src="https://i.pinimg.com/originals/4c/6c/54/4c6c5498d6224998548d2d369d9c8787.gif" alt="Divisória decorativa">
+        </div>
+    </div>
+</main>
+    
+        <script>
+    const canvas = document.getElementById('pongCanvas');
+    const ctx = canvas.getContext('2d');
+    
+    // Elementos do placar
+    const playerScoreElem = document.getElementById('playerScore');
+    const iaScoreElem = document.getElementById('iaScore');
+    
+    // Configurações do jogo
+    const canvasWidth = 600;
+    const canvasHeight = 400;
+    
+    // Raquete do jogador
+    const player = {
+        x: 20,
+        y: canvasHeight / 2 - 40,
+        width: 10,
+        height: 80,
+        dy: 0,
+        speed: 5
+    };
+    
+    // Raquete da IA
+    const ia = {
+        x: canvasWidth - 30,
+        y: canvasHeight / 2 - 40,
+        width: 10,
+        height: 80,
+        dy: 0,
+        speed: 4
+    };
+    
+    // Bola
+    const ball = {
+        x: canvasWidth / 2,
+        y: canvasHeight / 2,
+        radius: 6,
+        dx: 3,
+        dy: 3,
+        speed: 3
+    };
+    
+    // Placar
+    let playerScore = 0;
+    let iaScore = 0;
+    
+    // Teclas pressionadas
+    const keys = {
+        w: false,
+        s: false
+    };
+    
+    // Eventos do teclado
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'w' || e.key === 'W') {
+            keys.w = true;
+            e.preventDefault();
+        }
+        if (e.key === 's' || e.key === 'S') {
+            keys.s = true;
+            e.preventDefault();
+        }
+    });
+    
+    document.addEventListener('keyup', (e) => {
+        if (e.key === 'w' || e.key === 'W') keys.w = false;
+        if (e.key === 's' || e.key === 'S') keys.s = false;
+    });
+    
+    // Movimento do jogador
+    function movePlayer() {
+        if (keys.w && player.y > 0) {
+            player.y -= player.speed;
+        }
+        if (keys.s && player.y + player.height < canvasHeight) {
+            player.y += player.speed;
+        }
+    }
+    
+    // Movimento da IA (bem lerda)
+function moveIA() {
+    const ballCenter = ball.y;
+    const iaCenter = ia.y + ia.height / 2;
+    
+    // IA mais lenta que o jogador
+    const velocidadeIA = 3.5; // Menor = mais lerda (player tem speed 6)
+    
+    if (ballCenter < iaCenter - 20) {
+        ia.y -= velocidadeIA;
+    } else if (ballCenter > iaCenter + 20) {
+        ia.y += velocidadeIA;
+    }
+    
+    // Limites da IA
+    if (ia.y < 0) ia.y = 0;
+    if (ia.y + ia.height > canvasHeight) ia.y = canvasHeight - ia.height;
+}
+    
+    // Movimento da bola
+    function moveBall() {
+        ball.x += ball.dx;
+        ball.y += ball.dy;
+        
+        // Colisão com o topo e fundo
+        if (ball.y - ball.radius < 0 || ball.y + ball.radius > canvasHeight) {
+            ball.dy = -ball.dy;
+        }
+        
+        // Colisão com a raquete do jogador
+        if (ball.x - ball.radius < player.x + player.width &&
+            ball.x + ball.radius > player.x &&
+            ball.y + ball.radius > player.y &&
+            ball.y - ball.radius < player.y + player.height) {
+            
+            const collidePoint = ball.y - (player.y + player.height / 2);
+            const angle = collidePoint / (player.height / 2) * Math.PI / 3;
+            const direction = 1;
+            ball.dx = ball.speed * Math.cos(angle) * direction;
+            ball.dy = ball.speed * Math.sin(angle);
+            ball.dx = Math.abs(ball.dx);
+        }
+        
+        // Colisão com a raquete da IA
+        if (ball.x + ball.radius > ia.x &&
+            ball.x - ball.radius < ia.x + ia.width &&
+            ball.y + ball.radius > ia.y &&
+            ball.y - ball.radius < ia.y + ia.height) {
+            
+            const collidePoint = ball.y - (ia.y + ia.height / 2);
+            const angle = collidePoint / (ia.height / 2) * Math.PI / 3;
+            const direction = -1;
+            ball.dx = ball.speed * Math.cos(angle) * direction;
+            ball.dy = ball.speed * Math.sin(angle);
+            ball.dx = -Math.abs(ball.dx);
+        }
+        
+        // Pontuação
+        if (ball.x - ball.radius < 0) {
+            iaScore++;
+            iaScoreElem.textContent = iaScore;
+            resetBall(true);
+        }
+        
+        if (ball.x + ball.radius > canvasWidth) {
+            playerScore++;
+            playerScoreElem.textContent = playerScore;
+            resetBall(false);
+        }
+    }
+    
+    // Reset da bola
+    function resetBall(playerScored) {
+        ball.x = canvasWidth / 2;
+        ball.y = canvasHeight / 2;
+        ball.dx = playerScored ? ball.speed : -ball.speed;
+        ball.dy = Math.random() > 0.5 ? ball.speed : -ball.speed;
+    }
+    
+    // Desenhar o jogo
+    function draw() {
+        // Fundo
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
+        ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+        
+        // Linha central
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
+        ctx.setLineDash([10, 10]);
+        ctx.beginPath();
+        ctx.moveTo(canvasWidth / 2, 0);
+        ctx.lineTo(canvasWidth / 2, canvasHeight);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        
+        // Raquete do jogador
+        ctx.fillStyle = '#ff9e9e';
+        ctx.fillRect(player.x, player.y, player.width, player.height);
+        
+        // Raquete da IA
+        ctx.fillStyle = '#ffbac6';
+        ctx.fillRect(ia.x, ia.y, ia.width, ia.height);
+        
+        // Bola
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Brilho na bola
+        ctx.fillStyle = '#ffe6e6';
+        ctx.beginPath();
+        ctx.arc(ball.x - 2, ball.y - 2, 2, 0, Math.PI * 2);
+        ctx.fill();
+    }
+    
+    // Reiniciar jogo
+    function resetGame() {
+        playerScore = 0;
+        iaScore = 0;
+        playerScoreElem.textContent = '0';
+        iaScoreElem.textContent = '0';
+        player.y = canvasHeight / 2 - 40;
+        ia.y = canvasHeight / 2 - 40;
+        resetBall();
+    }
+    
+    // Botão reiniciar
+    document.getElementById('resetPong').addEventListener('click', resetGame);
+    
+    // Loop do jogo
+    function gameLoop() {
+        movePlayer();
+        moveIA();
+        moveBall();
+        draw();
+        requestAnimationFrame(gameLoop);
+    }
+    function speedUpBall() {
+    // Aumenta a velocidade até o máximo
+    if (Math.abs(ball.dx) < ball.maxSpeed) {
+        ball.dx = ball.dx > 0 ? ball.dx + 0.2 : ball.dx - 0.2;
+    }
+    if (Math.abs(ball.dy) < ball.maxSpeed) {
+        ball.dy = ball.dy > 0 ? ball.dy + 0.1 : ball.dy - 0.1;
+    }
+}
+
+// Dentro da função moveBall(), após as colisões com as raquetes, adicione:
+
+// Colisão com a raquete do jogador
+if (ball.x - ball.radius < player.x + player.width &&
+    ball.x + ball.radius > player.x &&
+    ball.y + ball.radius > player.y &&
+    ball.y - ball.radius < player.y + player.height) {
+    
+    const collidePoint = ball.y - (player.y + player.height / 2);
+    const angle = collidePoint / (player.height / 2) * Math.PI / 3;
+    const direction = 1;
+    ball.dx = ball.speed * Math.cos(angle) * direction;
+    ball.dy = ball.speed * Math.sin(angle);
+    ball.dx = Math.abs(ball.dx);
+    speedUpBall(); // ← ACELERA A BOLA
+}
+
+// Colisão com a raquete da IA
+if (ball.x + ball.radius > ia.x &&
+    ball.x - ball.radius < ia.x + ia.width &&
+    ball.y + ball.radius > ia.y &&
+    ball.y - ball.radius < ia.y + ia.height) {
+    
+    const collidePoint = ball.y - (ia.y + ia.height / 2);
+    const angle = collidePoint / (ia.height / 2) * Math.PI / 3;
+    const direction = -1;
+    ball.dx = ball.speed * Math.cos(angle) * direction;
+    ball.dy = ball.speed * Math.sin(angle);
+    ball.dx = -Math.abs(ball.dx);
+    speedUpBall(); // ← ACELERA A BOLA
+}
+
+    // Iniciar jogo
+    gameLoop();
+</script>
+
+    <!-- Player do YouTube (fora do main) -->
+    <!-- Player de música flutuante -->
+    <div class="music-player">
+        <button id="playPauseBtn" class="music-btn">
+            <span id="btnIcon">▶</span>
+        </button>
+    <div class="music-info">
+        <span id="musicName">Laufey - Madwoman</span>
+        <div class="music-bar">
+            <div id="progressBar"></div>
+        </div>
+    </div>
+</div>
+
+<audio id="bgMusic" loop>
+    <!-- Baixe o MP3 do YouTube e coloque na mesma pasta -->
+    <source src="Laufey - Madwoman (Official Lyric Video with Chords) [R_J3pz33Qwc].mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    const audio = document.getElementById('bgMusic');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const btnIcon = document.getElementById('btnIcon');
+    const progressBar = document.getElementById('progressBar');
+
+    audio.volume = 0.3;
+
+    playPauseBtn.addEventListener('click', () => {
+        if (audio.paused) {
+            audio.play();
+            btnIcon.textContent = '⏸';
+        } else {
+            audio.pause();
+            btnIcon.textContent = '▶';
+        }
+    });
+
+    audio.addEventListener('timeupdate', () => {
+        if (audio.duration) {
+            const percent = (audio.currentTime / audio.duration) * 100;
+            progressBar.style.width = percent + '%';
+        }
+    });
+</script>
+
+
+    <!-- DIVISÓRIA FORA DO MAIN -->
+    <div id="divisoria-externa">
+        <img src="https://i.pinimg.com/webp/736x/80/5f/89/805f894cb6d9ba01193176eea0e978a4.webp" alt="Divisória decorativa">
+    </div>
+
+    
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</body>
+</html>

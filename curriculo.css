@@ -1,0 +1,615 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --corFundo: #fababa;
+    --corCard: #ff9e9e;
+    --corTexto: #ffe6e6;
+    --corPrimaria: #ffbac6;
+    --corHover: #ff6767;
+    --corSombra: rgb(255, 182, 182);
+    --corBorda: rgb(255, 182, 182);
+}
+
+/* HEADER TRANSPARENTE COM ESCURECIMENTO */
+/* HEADER TRANSPARENTE COM POLKA DOTS */
+header {
+    height: 80px;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    overflow: hidden; /* Garante que as bolinhas não vazem */
+}
+
+/* Polka dots no header */
+/* Bolinhas brancas e rosê claras alternadas */
+header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(rgba(255, 255, 255, 0.4) 2px, transparent 2px),
+        radial-gradient(rgba(255, 200, 200, 0.3) 2px, transparent 2px);
+    background-size: 30px 30px;
+    background-position: 0 0, 15px 15px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Garante que o título fique acima das bolinhas */
+#titulo {
+    font-size: 25px;
+    color: var(--corTexto);
+    margin-left: 12px;
+    font-weight: 500;
+    font-family: "Oswald", sans-serif;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 1;
+}
+
+/* Qualquer outro conteúdo do header também fica acima */
+header > div {
+    position: relative;
+    z-index: 1;
+}
+
+body {
+    position: relative;
+    background-color: #f7e2e2;
+    z-index: 0;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    background-image: url('https://i.pinimg.com/736x/a8/75/15/a87515d24f4c5fbb9c58c1eaf99e713d.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: blur(8px);
+    background-blend-mode: overlay;
+    opacity: 0.9;
+    z-index: -1;
+}
+
+main {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+    padding: 100px 40px 40px;
+    min-height: auto;
+}
+
+main > * {
+    flex: 1 1 400px;
+    max-width: 400px;
+    text-align: center;
+}
+
+#unidade1 {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 580px;
+}
+
+#titulinho {
+    width: 100%;
+    max-width: 580px;
+    border-radius: 14px;
+    box-shadow: 0 6px 20px var(--corSombra);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 30px;
+    text-align: center;
+    color: var(--corTexto);
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+#titulinho p {
+    font-size: 30px;
+}
+
+#centro {
+    width: 100%;
+    max-width: 580px;
+    border-radius: 14px;
+    box-shadow: 0 6px 20px var(--corSombra);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 30px;
+    text-align: center;
+    color: var(--corTexto);
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    gap: 20px;
+}
+
+/* DIVISÓRIA INTERNA (dentro do main) */
+.divisoria-interna {
+    width: 100%;
+    max-width: 500px;
+    margin: 10px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    cursor: pointer;
+}
+
+.divisoria-interna img {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    opacity: 1;
+    border-radius: 8px;
+}
+
+.divisoria-interna:hover img {
+    transform: scale(1.1);
+    opacity: 1;
+}
+
+/* DIVISÓRIA EXTERNA (fora do main) */
+#divisoria-externa {
+    width: 100%;
+    max-width: 500px;
+    margin: 40px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    cursor: pointer;
+}
+
+#divisoria-externa img {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    opacity: 0.9;
+}
+
+#divisoria-externa:hover img {
+    transform: scale(1.1);
+    opacity: 1;
+}
+
+/* Tooltip style */
+.tooltip {
+    position: relative;
+    cursor: help;
+    text-decoration: underline dotted;
+}
+
+.tooltip .tooltip-text {
+    visibility: hidden;
+    width: 200px;
+    background-color: rgba(0, 0, 0, 0.8);
+    color: #fff;
+    text-align: center;
+    border-radius: 6px;
+    padding: 8px;
+    position: absolute;
+    z-index: 1;
+    bottom: 125%;
+    left: 50%;
+    margin-left: -100px;
+    font-size: 14px;
+    backdrop-filter: blur(4px);
+}
+
+.tooltip:hover .tooltip-text {
+    visibility: visible;
+}
+
+/* Ajuste para os ícones (se estiver usando) */
+ion-icon {
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+/* PLAYER DE MÚSICA FLUTUANTE */
+.music-player {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 50px;
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 1000;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.music-player:hover {
+    transform: scale(1.05);
+}
+
+.music-btn {
+    background-color: var(--corHover);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.music-btn:hover {
+    transform: scale(1.1);
+    background-color: #ff5252;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.music-btn:active {
+    transform: scale(0.95);
+}
+
+.music-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 120px;
+}
+
+#musicName {
+    font-size: 12px;
+    color: white;
+    font-family: "Oswald", sans-serif;
+    letter-spacing: 1px;
+}
+
+.music-bar {
+    width: 100%;
+    height: 3px;
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+#progressBar {
+    width: 0%;
+    height: 100%;
+    background-color: var(--corHover);
+    border-radius: 3px;
+    transition: width 0.1s linear;
+}
+
+/* PLAYER DE MÚSICA FLUTUANTE */
+.music-player {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 50px;
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 1000;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.music-player:hover {
+    transform: scale(1.05);
+}
+
+.music-btn {
+    background-color: rgba(0, 0, 0, 0.5);
+    border: 1px solid white;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    color: white; /* Símbolos brancos */
+}
+
+.music-btn:hover {
+    transform: scale(1.1);
+    background-color: var(--corHover);
+    border-color: var(--corHover);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.music-btn:active {
+    transform: scale(0.95);
+}
+
+.music-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 120px;
+}
+
+#musicName {
+    font-size: 12px;
+    color: white;
+    font-family: "Oswald", sans-serif;
+    letter-spacing: 1px;
+}
+
+/* CURSOR ROSA FOFINHO - Versão SVG que funciona em todos os navegadores */
+body {
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="%23FFB6C1" stroke="%23FF69B4" stroke-width="2"/><circle cx="8" cy="9" r="1.5" fill="%23FFFFFF"/><circle cx="16" cy="9" r="1.5" fill="%23FFFFFF"/><path d="M8 14 Q12 18 16 14" stroke="%23FF69B4" stroke-width="2" fill="none" stroke-linecap="round"/></svg>') 12 12, auto;
+}
+
+/* Cursor para elementos clicáveis - Coração */
+a, button, .music-btn, .divisoria-interna, #divisoria-externa, 
+.tooltip, #playPauseBtn {
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="%23FF69B4" d="M12,21.35L10.55,20.03C5.4,15.36 2,12.27 2,8.5 2,5.41 4.42,3 7.5,3c1.74,0 3.41.81 4.5,2.08C13.09,3.81 14.76,3 16.5,3 19.58,3 22,5.41 22,8.5c0,3.77-3.4,6.86-8.55,11.54L12,21.35Z"/><circle cx="8" cy="8" r="1.5" fill="white"/><circle cx="16" cy="8" r="1.5" fill="white"/></svg>') 12 12, pointer;
+}
+
+/* Efeito ao clicar - Estrela rosa */
+:active {
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><polygon fill="%23FFB6C1" points="12,2 15,9 22,9 17,14 19,22 12,18 5,22 7,14 2,9 9,9 12,2" stroke="%23FF69B4" stroke-width="1"/></svg>') 12 12, auto;
+}
+
+/* TOP 10 BARROCO */
+#top10 {
+    width: 100%;
+    max-width: 400px;
+    border-radius: 14px;
+    box-shadow: 0 6px 20px var(--corSombra);
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+#top10:hover {
+    transform: translateY(-5px);
+}
+
+#top10-header {
+    background: linear-gradient(135deg, rgba(255, 107, 107, 0.8), rgba(255, 182, 182, 0.6));
+    padding: 20px;
+    text-align: center;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+#top10-header h2 {
+    color: var(--corTexto);
+    font-size: 28px;
+    font-family: "Oswald", sans-serif;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+#top10-header h3 {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 14px;
+    font-weight: normal;
+}
+
+#top10-lista {
+    padding: 15px;
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+/* Scroll personalizado */
+#top10-lista::-webkit-scrollbar {
+    width: 6px;
+}
+
+#top10-lista::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+}
+
+#top10-lista::-webkit-scrollbar-thumb {
+    background: var(--corHover);
+    border-radius: 3px;
+}
+
+.top-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 12px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.top-item:hover {
+    background-color: rgba(255, 184, 184, 0.2);
+    transform: translateY(-5px);
+    border-radius: 8px;
+}
+
+.top-num {
+    background-color: var(--corHover);
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.top-text {
+    color: var(--corTexto);
+    font-size: 17px;
+    line-height: 1.4;
+    text-align: center;
+    flex: 1;
+}
+
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+/* JOGO PONG */
+#jogo-container {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    border-radius: 14px;
+    box-shadow: 0 6px 20px var(--corSombra);
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+#jogo-container:hover {
+    transform: translateY(-5px);
+}
+
+#pong-header {
+    background: linear-gradient(135deg, rgba(255, 107, 107, 0.8), rgba(255, 182, 182, 0.6));
+    padding: 12px;
+    text-align: center;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+#pong-header h2 {
+    color: var(--corTexto);
+    font-size: 18px;
+    font-family: "Oswald", sans-serif;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+#pong-score {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+#pong-score span {
+    background: rgba(0, 0, 0, 0.5);
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+#pongCanvas {
+    display: block;
+    margin: 0 auto;
+    width: 100%;
+    height: auto;
+    background: #1a1a2e;
+    cursor: none;
+}
+
+#pong-controles {
+    text-align: center;
+    padding: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#pong-controles p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 11px;
+    margin-bottom: 8px;
+}
+
+.pong-btn {
+    background-color: rgba(255, 107, 107, 0.8);
+    border: none;
+    border-radius: 20px;
+    padding: 5px 15px;
+    color: white;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.pong-btn:hover {
+    background-color: var(--corHover);
+    transform: scale(1.05);
+}
+
+/* Responsividade do jogo */
+@media (max-width: 700px) {
+    #jogo-container {
+        max-width: 100%;
+    }
+}
+
+#jogo-container {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    margin-top: 40px;  /* ← Adicione isso */
+}
